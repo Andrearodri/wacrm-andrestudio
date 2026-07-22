@@ -22,10 +22,10 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: 'wacrm',
-    template: '%s — wacrm',
+    default: 'LeadFlow CRM',
+    template: '%s — LeadFlow CRM',
   },
-  description: 'Self-hostable CRM template for WhatsApp.',
+  description: 'Plataforma completa de gestão comercial, automação e CRM para WhatsApp.',
   robots: {
     index: false,
     follow: false,
