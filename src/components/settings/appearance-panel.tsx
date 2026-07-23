@@ -70,7 +70,63 @@ export function AppearancePanel() {
           ))}
         </div>
       </div>
+
+      <LanguageSection />
     </section>
+  );
+}
+
+function LanguageSection() {
+  const handleLanguageChange = (locale: string) => {
+    document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000; SameSite=Lax`;
+    window.location.reload();
+  };
+
+  const getActiveLocale = () => {
+    if (typeof document === 'undefined') return 'pt-BR';
+    const match = document.cookie.match(/(?:^|; )NEXT_LOCALE=([^;]*)/);
+    return match ? match[1] : 'pt-BR';
+  };
+
+  const currentLocale = getActiveLocale();
+
+  const languages = [
+    { code: 'pt-BR', flag: '🇧🇷', label: 'Português (Brasil)' },
+    { code: 'en', flag: '🇺🇸', label: 'English' },
+    { code: 'es', flag: '🇪🇸', label: 'Español' },
+  ];
+
+  return (
+    <div className="mt-8 space-y-4">
+      <h3 className="text-foreground flex items-center gap-2 text-sm font-semibold">
+        <span className="text-base">🌐</span>
+        Idioma da Interface / Language
+      </h3>
+
+      <div className="grid max-w-lg grid-cols-1 gap-3 sm:grid-cols-3">
+        {languages.map((lang) => {
+          const isActive = currentLocale === lang.code;
+          return (
+            <button
+              key={lang.code}
+              type="button"
+              onClick={() => handleLanguageChange(lang.code)}
+              className={cn(
+                'bg-card flex items-center gap-3 rounded-lg border p-4 text-left transition-colors',
+                isActive
+                  ? 'border-primary/60 ring-primary/40 ring-2'
+                  : 'border-border hover:border-border hover:bg-muted/40'
+              )}
+            >
+              <span className="text-xl">{lang.flag}</span>
+              <span className="text-foreground text-sm font-semibold">
+                {lang.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
